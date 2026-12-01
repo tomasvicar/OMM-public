@@ -40,6 +40,37 @@ Kapitoly:
       <podcast:chapters url="https://tomasvicar.github.io/OMM-public/podcasts/2026-11-30-omm-10-cviceni-student-cs.kapitoly.json" type="application/json+chapters"/>
     </item>
     <item>
+      <title>Týden 10 · Přednáška: Bayesovská optimalizace</title>
+      <description>Přednáška 10. týdne předmětu MPC-OMM jako rozhovor Petra a Jany. Generováno pomocí AI se syntetickými hlasy, může obsahovat chyby; nenahrazuje výuku.
+
+Kapitoly:
+0:00 Úvod: tři světy a cena jednoho pokusu
+6:03 Kam vrtat: drahá černá skříňka a dávkování chemoterapie
+12:22 Mřížka, náhoda a prokletí dimenze
+16:36 Levný model drahé funkce a proč nestačí jedna křivka
+21:18 Gaussovský proces: model, který losuje celé křivky
+26:07 Jádro, dvě čísla z modelu a kde mu dojde dech
+32:00 Hladově, nebo zvědavě: očekávané zlepšení
+37:56 Horní mez, knoflík kapa a optimalizace uvnitř optimalizace
+43:47 Celá smyčka: sedm řádků a výlet do nebezpečného rohu
+49:41 Čtyřicet běhů a nejlepší měření, které lže
+55:24 Když proměnné nejsou čísla: TPE a dvě hustoty
+62:22 TPE s kategorií: stejná smyčka, jiný model
+69:52 Kde TPE vyhrává, kde prohrává a past s infuzí
+76:22 Optuna: šest hyperparametrů a prostor, který zadáváme sami
+82:58 Kde se metoda používá, kdy ne a mapa celého kurzu
+89:34 Co si odnést a kontrolní otázky</description>
+      <link>https://tomasvicar.github.io/OMM-public/podcasts/week-10.html</link>
+      <enclosure url="https://tomasvicar.github.io/OMM-public/podcasts/2026-11-30-omm-10-prednaska-student-cs.opus" length="16628489" type="audio/ogg"/>
+      <guid isPermaLink="false">MPC-OMM/2026-11-30-omm-10-prednaska-student-cs</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 +0100</pubDate>
+      <itunes:duration>1:35:34</itunes:duration>
+      <itunes:episode>10</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <podcast:chapters url="https://tomasvicar.github.io/OMM-public/podcasts/2026-11-30-omm-10-prednaska-student-cs.kapitoly.json" type="application/json+chapters"/>
+    </item>
+    <item>
       <title>Týden 4 · Cvičení: Gradientní metody</title>
       <description>Cvičení 4. týdne předmětu MPC-OMM jako rozhovor Petra a Jany. Generováno pomocí AI se syntetickými hlasy, může obsahovat chyby; nenahrazuje výuku.
 
