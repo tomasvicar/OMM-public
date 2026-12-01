@@ -6,11 +6,39 @@
     <atom:link href="https://tomasvicar.github.io/OMM-public/podcasts/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Studentské podcasty k přednáškám a cvičením předmětu Optimalizační metody (MPC-OMM, FEKT VUT): rozhovor dvou syntetických hlasů v češtině. Generováno pomocí AI, doplňuje výuku, nenahrazuje ji.</description>
     <language>cs</language>
-    <lastBuildDate>Tue, 13 Oct 2026 12:01:00 +0200</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 12:01:00 +0100</lastBuildDate>
     <itunes:author>Tomáš Vičar</itunes:author>
     <itunes:category text="Education"/>
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
+    <item>
+      <title>Týden 10 · Cvičení: Bayesovská optimalizace</title>
+      <description>Cvičení 10. týdne předmětu MPC-OMM jako rozhovor Petra a Jany. Generováno pomocí AI se syntetickými hlasy, může obsahovat chyby; nenahrazuje výuku.
+
+Kapitoly:
+0:00 Úvod: drahá černá skříňka a otázka, kam sáhnout příště
+7:27 Hra: ty jsi akviziční funkce
+14:13 Model: gaussovský proces na čtyřech řádcích
+21:47 Horní mez a sedm kroků smyčky
+29:41 Dva knoflíky: kapa a délka
+36:51 TPE: dobré a špatné pokusy, dvě hustoty a poměr
+43:53 Šířka hrbolku a co TPE umí a neumí
+50:43 Soutěž ve dvou proměnných: náhoda, mřížka a dvě chytré metody
+57:30 Tiskárna, která se nedá derivovat, a pět pokusů od oka
+64:36 Smyčka ask a tell: optimalizátor navrhuje, tiskárna vrací číslo
+71:07 Pět náhodných pokusů a co se děje během třiceti tisků
+78:04 Náhoda, optimalizátor a člověk, který čte hlášky
+85:08 Shrnutí a kontrolní otázky</description>
+      <link>https://tomasvicar.github.io/OMM-public/podcasts/week-10.html</link>
+      <enclosure url="https://tomasvicar.github.io/OMM-public/podcasts/2026-11-30-omm-10-cviceni-student-cs.opus" length="15999781" type="audio/ogg"/>
+      <guid isPermaLink="false">MPC-OMM/2026-11-30-omm-10-cviceni-student-cs</guid>
+      <pubDate>Mon, 30 Nov 2026 12:01:00 +0100</pubDate>
+      <itunes:duration>1:31:50</itunes:duration>
+      <itunes:episode>10</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <podcast:chapters url="https://tomasvicar.github.io/OMM-public/podcasts/2026-11-30-omm-10-cviceni-student-cs.kapitoly.json" type="application/json+chapters"/>
+    </item>
     <item>
       <title>Týden 4 · Cvičení: Gradientní metody</title>
       <description>Cvičení 4. týdne předmětu MPC-OMM jako rozhovor Petra a Jany. Generováno pomocí AI se syntetickými hlasy, může obsahovat chyby; nenahrazuje výuku.

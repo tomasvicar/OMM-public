@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cvičení 10: Bayesovská optimalizace</title>
+<style>
+/* Jednotny styl reportu k ukazkam prvniho cviceni MPC-OMM. */
+:root {
+  --text: #1c1c1e; --tlum: #5c5c66; --akcent: #007f86; --akcent2: #c73e1d;
+  --ram: #dcdce2; --pozadi: #ffffff; --box: #f4f7f8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto; max-width: 900px; padding: 2.5rem 1.5rem 5rem;
+  font: 17px/1.65 "Source Sans Pro", "Segoe UI", system-ui, sans-serif;
+  color: var(--text); background: var(--pozadi);
+}
+header { border-bottom: 3px solid var(--akcent); padding-bottom: 1rem; margin-bottom: 2rem; }
+.stitek {
+  display: inline-block; font-size: .78rem; letter-spacing: .09em; text-transform: uppercase;
+  color: #fff; background: var(--akcent); padding: .2rem .6rem; border-radius: 3px; margin-bottom: .7rem;
+}
+h1 { font-size: 2rem; line-height: 1.2; margin: .2rem 0 .5rem; }
+h2 { font-size: 1.3rem; margin: 2.2rem 0 .7rem; color: var(--akcent); }
+h3 { font-size: 1.05rem; margin: 1.4rem 0 .4rem; }
+.perex { font-size: 1.1rem; color: var(--tlum); margin: 0; }
+figure { margin: 1.6rem 0; }
+img { max-width: 100%; height: auto; }
+figure img { width: 100%; border: 1px solid var(--ram); border-radius: 4px; background: #fff; }
+figcaption { font-size: .9rem; color: var(--tlum); margin-top: .5rem; }
+table { border-collapse: collapse; width: 100%; margin: 1.2rem 0; font-size: .95rem; }
+th, td { text-align: left; padding: .5rem .7rem; border-bottom: 1px solid var(--ram); }
+th { background: var(--box); font-weight: 600; }
+td.cislo, th.cislo { text-align: right; font-variant-numeric: tabular-nums; }
+tr.neplati td { background: #fdf3f1; color: #7d3a29; }   /* pravidlo, ktere NEPLATI */
+.box {
+  background: var(--box); border-left: 4px solid var(--akcent);
+  padding: .9rem 1.1rem; margin: 1.4rem 0; border-radius: 0 4px 4px 0;
+}
+.box.varovani { border-left-color: var(--akcent2); background: #fdf3f1; }
+.box p:first-child { margin-top: 0; } .box p:last-child { margin-bottom: 0; }
+code, pre { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .88em; font-variant-ligatures: none; }
+pre { background: var(--box); padding: .9rem 1.1rem; border-radius: 4px; overflow-x: auto; }
+.meta { display: flex; flex-wrap: wrap; gap: 1.4rem; font-size: .9rem; color: var(--tlum); margin-top: .8rem; }
+.meta b { color: var(--text); }
+a { color: var(--akcent); }
+ol.scenar { padding-left: 1.2rem; } ol.scenar li { margin: .5rem 0; }
+footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--ram); font-size: .85rem; color: var(--tlum); }
+@media print { body { max-width: none; } a { color: var(--text); } }
+
+/* --- rozcestnik (index.html) --- */
+.karty { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); margin-top: 1.6rem; }
+.karta {
+  border: 1px solid var(--ram); border-radius: 6px; padding: 1.1rem 1.2rem 1.2rem;
+  display: flex; flex-direction: column; background: #fff;
+}
+.karta .stitek { align-self: flex-start; }   /* stitek je jen tak siroky jako text */
+.karta h3 { margin: .45rem 0 .35rem; font-size: 1.15rem; }
+.karta h3 a { text-decoration: none; }
+.karta p { margin: .3rem 0; font-size: .95rem; }
+.karta .cisla { margin-top: .7rem; font-size: .88rem; color: var(--tlum); }
+.karta .cisla b { color: var(--text); font-variant-numeric: tabular-nums; }
+.stitek.tlumeny { background: var(--tlum); }
+.stitek.cerveny { background: var(--akcent2); }
+
+/* --- anatomie ulohy: promenne / ucelova funkce / omezeni --- */
+.anatomie { border: 2px solid var(--akcent); border-radius: 6px; margin: 1.6rem 0; overflow: hidden; }
+.anatomie .radek { display: grid; grid-template-columns: 215px 1fr; border-top: 1px solid var(--ram); }
+.anatomie .radek:first-child { border-top: none; }
+.anatomie .role {
+  background: var(--box); padding: .85rem 1rem; font-weight: 700; line-height: 1.3;
+  border-right: 1px solid var(--ram);
+}
+.anatomie .role span {
+  display: block; margin-top: .2rem; font-weight: 400; font-size: .74rem; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--tlum);
+}
+.anatomie .popis { padding: .85rem 1.1rem; }
+.anatomie .popis p { margin: .3rem 0; }
+.anatomie .popis p:first-child { margin-top: 0; }
+.anatomie .popis ul { margin: .35rem 0; padding-left: 1.15rem; }
+.anatomie .popis li { margin: .22rem 0; }
+.anatomie .nenastavuje { font-size: .9rem; color: var(--tlum); margin-top: .5rem !important; }
+@media (max-width: 620px) { .anatomie .radek { grid-template-columns: 1fr; }
+  .anatomie .role { border-right: none; border-bottom: 1px solid var(--ram); } }
+
+/* --- interaktivni hriste (JS widget v reportech ukazek) --- */
+.hriste { border: 2px solid var(--akcent); border-radius: 6px; margin: 1.6rem 0; overflow: hidden; }
+.hriste .platno { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; padding: .6rem .6rem 0; }
+.hriste svg.siroky { grid-column: 1 / -1; }
+.hriste .platno.spodni { padding: .2rem .6rem .6rem; }
+.hriste svg { width: 100%; height: auto; display: block; background: #fff;
+  border: 1px solid var(--ram); border-radius: 4px; }
+.hriste .ovladani { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.1rem;
+  padding: .8rem 1rem; border-top: 1px solid var(--ram); margin-top: .6rem; background: var(--box); }
+.hriste .posuvnik { display: flex; align-items: center; gap: .6rem; flex: 1 1 300px; }
+.hriste .posuvnik input[type=range] { flex: 1; accent-color: var(--akcent); }
+.hriste .posuvnik > label { white-space: nowrap; }
+.hriste .hodnota { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 6.4rem; }
+.hriste button { font: inherit; font-size: .92rem; padding: .35rem .8rem; cursor: pointer;
+  border: 1px solid var(--akcent); border-radius: 4px; background: #fff; color: var(--akcent); }
+.hriste button:hover { background: var(--akcent); color: #fff; }
+.hriste button.hlavni { background: var(--akcent); color: #fff; font-weight: 600; }
+.hriste button.hlavni:hover { filter: brightness(1.12); }
+.hriste button.tichy { border-color: var(--ram); color: var(--tlum); }
+.hriste button.tichy:hover { background: var(--ram); color: var(--text); }
+.hriste .rezim { display: flex; align-items: center; gap: .4rem; font-size: .9rem; color: var(--tlum); }
+.hriste .rezim input { accent-color: var(--akcent); }
+.hriste .vypis { padding: .7rem 1rem; border-top: 1px solid var(--ram); font-size: .93rem;
+  display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; font-variant-numeric: tabular-nums; }
+.hriste .vypis b { color: var(--text); }
+.hriste .vypis .zelene { color: #1a7f37; }
+.hriste .vypis .cervene { color: #b42318; }
+.hriste details { border-top: 1px solid var(--ram); padding: .6rem 1rem; font-size: .93rem; }
+.hriste details summary { cursor: pointer; color: var(--akcent); }
+.hriste .parametry { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: .35rem 1.4rem; margin-top: .6rem; }
+.hriste .parametry label { display: grid; grid-template-columns: minmax(0, 9.4rem) minmax(90px, 1fr) 4.6rem;
+  align-items: center; gap: .5rem; font-size: .9rem; }
+.hriste .parametry label > span:first-child { line-height: 1.25; overflow-wrap: break-word; }
+.hriste .parametry input[type=range] { accent-color: var(--akcent); min-width: 0; }
+.hriste .parametry .cislo { text-align: right; font-variant-numeric: tabular-nums; }
+.odkaz-colab { display: inline-flex; align-items: center; gap: .45rem; text-decoration: none;
+  font-size: .9rem; border: 1px solid var(--ram); border-radius: 4px; padding: .3rem .7rem; background: var(--box); }
+.odkaz-colab:hover { border-color: var(--akcent); }
+@media (max-width: 720px) { .hriste .platno { grid-template-columns: 1fr; } }
+
+/* --- pasaze pro vyucujiciho (jdou skryt pro studentskou verzi) --- */
+.pro-vyucujiciho {
+  border-left: 4px solid var(--akcent2); background: #fdf6f4;
+  padding: .2rem 1.1rem .9rem; margin: 1.6rem 0; border-radius: 0 4px 4px 0; position: relative;
+}
+.pro-vyucujiciho::before {
+  content: "pro vyučujícího"; display: inline-block; margin: .9rem 0 0;
+  font-size: .72rem; letter-spacing: .09em; text-transform: uppercase;
+  color: #fff; background: var(--akcent2); padding: .12rem .5rem; border-radius: 3px;
+}
+.pro-vyucujiciho > h2:first-of-type { margin-top: .3rem; }
+.pro-vyucujiciho.vlozene {
+  border: none; background: none; padding: 0; margin: 0; border-radius: 0;
+}
+.pro-vyucujiciho.vlozene::before { content: none; }
+.pro-vyucujiciho.vlozene, .pro-vyucujiciho.vlozene b { color: var(--akcent2); }
+body.bez-vyucujiciho .pro-vyucujiciho { display: none; }
+
+/* --- zvětšení obrázku kliknutím (lupa.js) --- */
+figure img, .hriste svg { cursor: zoom-in; }
+.hriste svg[data-lupa="ne"] { cursor: crosshair; }   /* sem se kliká, nezvětšuje se */
+#lupa { position: fixed; inset: 0; z-index: 100; display: none; place-items: center;
+  background: rgba(18, 18, 22, .93); padding: 2.5vmin; cursor: zoom-out; }
+#lupa.otevrena { display: grid; }
+#lupa .obsah { display: grid; place-items: center; max-width: 96vw; max-height: 92vh; }
+#lupa img, #lupa svg { max-width: 96vw; max-height: 92vh; width: auto; height: auto;
+  background: #fff; border-radius: 4px; box-shadow: 0 12px 44px rgba(0, 0, 0, .55); }
+#lupa .zavrit { position: fixed; top: .6rem; right: .9rem; font: inherit; font-size: 1.5rem;
+  line-height: 1; padding: .25rem .6rem; cursor: pointer; color: #fff;
+  background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 4px; }
+@media print { #lupa { display: none !important; } }
+</style>
+<style>
+/* --- klikaci hra "ty jsi akvizicni funkce" (jen tento report) --- */
+#hra-hriste .hra-volby { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem;
+  padding: .8rem 1rem; background: var(--box); border-bottom: 1px solid var(--ram); }
+#hra-hriste .hra-skupina { display: inline-flex; align-items: center; gap: .3rem; }
+#hra-hriste .hra-skupina-popis { font-size: .85rem; color: var(--tlum); margin-right: .2rem; }
+#hra-hriste .hra-skupina button { min-width: 2.2rem; padding: .3rem .55rem; }
+#hra-hriste .hra-skupina button.aktivni { background: var(--akcent); color: #fff; font-weight: 600; }
+#hra-stav { margin: 0; padding: .7rem 1rem; font-size: .95rem; border-bottom: 1px solid var(--ram); }
+#hra-obal { padding: .6rem; }
+#hra-platno { display: block; max-width: 100%; background: #fff; border: 1px solid var(--ram);
+  border-radius: 4px; touch-action: manipulation; }
+#hra-kurzor { margin: 0; padding: 0 1rem .3rem; min-height: 1.5em; font-size: .88rem;
+  color: var(--tlum); font-variant-numeric: tabular-nums; }
+#hra-hriste .hra-tabulka { padding: 0 1rem; max-height: 19rem; overflow: auto; }
+#hra-hriste .hra-tabulka table { margin: .3rem 0 .8rem; font-size: .9rem; }
+#hra-hriste .hra-tabulka th, #hra-hriste .hra-tabulka td { padding: .25rem .6rem; }
+#hra-hriste .hra-tabulka td { font-variant-numeric: tabular-nums; }
+#hra-hriste tr.hra-vlastni td { background: #fff8ef; }
+#hra-hriste.hra-1d .hra-sloupec-t { display: none; }
+#hra-hriste details summary { font-weight: 600; }
+#hra-hriste .hra-souhrn th { width: 52%; font-weight: 600; }
+#hra-hriste .hra-souhrn td, #hra-hriste .hra-souhrn th { padding: .35rem .6rem; font-size: .9rem; }
+#hra-hriste .hra-napoveda { font-size: .88rem; color: var(--tlum); }
+@media (max-width: 620px) {
+  #hra-hriste .hra-souhrn th { width: auto; }
+  #hra-hriste .hra-souhrn tr { display: grid; }
+  #hra-hriste .hra-tabulka { padding: 0 .4rem; }
+  #hra-hriste .hra-tabulka th, #hra-hriste .hra-tabulka td { padding: .25rem .3rem; }
+  #hra-obal { padding: .4rem; }
+}
+</style>
+</head>
+<body>
+<header><span class="stitek">MPC-OMM · cvičení 10</span><h1>Ty jsi akviziční funkce</h1></header>
+
+<p class="perex">Černá skříňka dostane dávku léku a vrátí skóre léčby se šumem.
+Měření je drahé, smíš jich udělat jen šest. Kde budeš měřit?</p>
+
+<h2>Průběh cvičení</h2>
+<ol class="scenar">
+<li><b>Hra níže:</b> ty jsi akviziční funkce. Vyber, kde měřit, a porovnej se s algoritmem.</li>
+<li><b>Notebook o principu:</b> gaussovský proces, horní mez (UCB) a TPE na pár řádcích.
+<a href="https://colab.research.google.com/github/tomasvicar/OMM-public/blob/master/cviceni/C10/notebooks/princip.ipynb">Otevřít v Colabu</a></li>
+<li><b>Tiskárna, která se nedá derivovat:</b> nejdřív pět tisků od oka v
+<a href="C10-tisk.html">simulátoru 3D tiskárny</a>, pak totéž nechá ladit Optuna.
+<a href="https://colab.research.google.com/github/tomasvicar/OMM-public/blob/master/cviceni/C10/notebooks/tisk.ipynb">Otevřít notebook v Colabu</a></li>
+</ol>
+<p>Podklady: <a href="../prednasky/L10.html">přednáška 10</a> ·
+<a href="../podcasts/week-10.html">podcast ke cvičení</a></p>
+
+<h2>Hra: co dělat</h2>
+<ol class="scenar">
+<li><b>Klikej do grafu.</b> Každé kliknutí změří jednu dávku. Tři měření už máš, šest ti zbývá.</li>
+<li><b>Zapiš si</b> dávku, kterou bys doporučil(a), a jednou větou, podle čeho jsi vybíral(a), kam kliknout.</li>
+<li><b>Otevři řešení</b> pod tabulkou a pusť na stejnou úlohu algoritmus. Kdo dopadl líp?</li>
+</ol>
+<p>Zbyde-li čas, zkus další krajiny – i se dvěma parametry (dávka a interval mezi cykly, 12 měření).</p>
+
+<div class="box"><p>Algoritmus viděl stejná čísla jako ty. <b>Podle čeho se rozhodl, kam měřit dál?</b>
+Na to odpoví notebook.</p></div>
+
+<h2>Hra</h2>
+<div class="hriste" id="hra-hriste">
+  <div class="hra-volby">
+    <span class="hra-skupina" role="group" aria-label="krajiny s jedním parametrem">
+      <span class="hra-skupina-popis">jeden parametr</span>
+      <button type="button" data-krajina="0">1</button>
+      <button type="button" data-krajina="1">2</button>
+      <button type="button" data-krajina="2">3</button>
+    </span>
+    <span class="hra-skupina" role="group" aria-label="krajiny se dvěma parametry">
+      <span class="hra-skupina-popis">dva parametry</span>
+      <button type="button" data-krajina="3">1</button>
+      <button type="button" data-krajina="4">2</button>
+      <button type="button" data-krajina="5">3</button>
+    </span>
+    <button type="button" class="tichy" id="hra-znovu">Začít znovu</button>
+  </div>
+  <p id="hra-stav" aria-live="polite"></p>
+  <div id="hra-obal">
+    <canvas id="hra-platno" role="img"
+      aria-label="Graf černé skříňky. U krajin s jedním parametrem je na vodorovné ose dávka v mg/m² a na svislé naměřené skóre, každé měření je svislý sloupek do naměřené hodnoty. U krajin se dvěma parametry je to mapa dávky a intervalu a měření jsou body s naměřeným skóre. Kliknutím do grafu se měří další bod."></canvas>
+  </div>
+  <p id="hra-kurzor"> </p>
+  <div class="hra-tabulka">
+    <table id="hra-zapis">
+      <thead><tr><th>#</th><th>d [mg/m²]</th><th class="hra-sloupec-t">T [dny]</th><th>naměřeno</th><th>skutečně</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <details id="hra-reseni">
+    <summary>Řešení – otevřít až po vyčerpání rozpočtu</summary>
+    <div id="hra-vysledek" hidden></div>
+    <p><button type="button" class="hlavni" id="hra-spust-bo">Vyřeš bayesovskou optimalizací</button>
+    <span class="hra-napoveda">– stejný start, stejný počet měření</span></p>
+    <div id="hra-vysledek-bo" hidden></div>
+  </details>
+</div>
+
+<p>Čím tmavší sloupek nebo bod, tím vyšší naměřené skóre. Červeně orámovaná jsou
+tři startovní měření, oranžově tvoje, zeleně měření algoritmu.</p>
+
+<details><summary>Co dělá algoritmus za tlačítkem</summary>
+<p>Bayesovskou optimalizaci. Z měření si postaví model (gaussovský proces), který
+pro každou dávku dá odhad skóre <i>μ</i> a nejistotu <i>σ</i>. Další měření jde tam,
+kde je největší <i>μ</i> + 2<i>σ</i> – na <b>horní okraj pásu nejistoty</b>
+(akvizice UCB, <i>upper confidence bound</i>). Na konci doporučí místo
+s největším <i>μ</i>. Každý běh dopadne trochu jinak, protože měření šumí.</p>
+</details>
+
+
+<p>Zdrojový kód:
+<a href="https://github.com/tomasvicar/OMM-public/blob/master/cviceni/C10/kod/hriste.py">kod/hriste.py</a> (krajiny),
+<a href="https://github.com/tomasvicar/OMM-public/blob/master/cviceni/C10/kod/cerna_skrinka.py">kod/cerna_skrinka.py</a> (simulátor pacienta),
+<a href="https://github.com/tomasvicar/OMM-public/blob/master/cviceni/C10/kod/mini_bo.py">kod/mini_bo.py</a> (bayesovská optimalizace).</p>
+
+<script id="hra-skript">
+// "Ty jsi akvizicni funkce" - klikaci hra desateho cviceni.
+//
+// Student vidi cernou skrinku se tremi zmerenymi body (prvni tri nahodne body
+// se seedem 0) a klika, kde merit dal; kazde kliknuti stoji jedno mereni
+// z rozpoctu a vrati jedno zasumene skore. Nic dalsiho se neukazuje - krajinu
+// je treba odhadnout z cisel. Reseni (krivka nebo vrstevnice, nejlepsi bod
+// a "vyres bayesovskou optimalizaci") je schovane v <details>.
+//
+// Sest krajin: tri s jednim parametrem (davka pri pevnem intervalu 21 dni,
+// rozpocet 6) a tri se dvema (davka a interval, rozpocet 12). Krajina 2D-1 je
+// simulator pacienta z prednasky, prepis kod/cerna_skrinka.py, a 1D-1 jeho rez
+// pri 21 dnech; ostatni jsou definovane v kod/hriste.py spolu s kontrolou,
+// ktera tento skript pusti v prohlizeci bez okna a porovna kazdou funkci
+// - i gaussovsky proces, prepis kod/mini_bo.py - s Pythonem:
+//
+//     uv run --with playwright python cviceni/C10/kod/hriste.py --zkontroluj
+//
+// Prevzato z autorova kurzu AUI (labs/bayesian-optimization/code/acquisition_game.js).
+(function () {
+  "use strict";
+
+  var sq = function (x) { return x * x; };
+
+  // --- Simulator pacienta (prepis cerna_skrinka.py) ----------------------
+  var K = 0.55, D0 = 85.0, W = 6.0, ALFA = 40.0, RO = 0.05, T_REF = 14.0;
+  var DAVKA_OPT = 60.0, INTERVAL_OPT = 21.0;
+
+  function dopocitejKonstanty() {
+    var d = DAVKA_OPT, t = INTERVAL_OPT;
+    var inten = d / t;
+    var sklonUcinku = 100.0 * K * Math.exp(-K * inten);
+    var sig = 1.0 / (1.0 + Math.exp(-(d - D0) / W));
+    var sigDerivace = sig * (1.0 - sig) / W;
+    var p = t * ALFA * sigDerivace;
+    var beta = (sklonUcinku - p) / (2.0 * inten);
+    var gama = (p * d + 2.0 * RO * (t - T_REF) * t * t) / 21.0;
+    return [beta, gama];
+  }
+  var BG = dopocitejKonstanty(), BETA = BG[0], GAMA = BG[1];
+
+  function skorePacienta(davka, interval) {
+    var inten = davka / interval;
+    var ucinek = 100.0 * (1.0 - Math.exp(-K * inten));
+    var akutni = ALFA / (1.0 + Math.exp(-(davka - D0) / W));
+    var kumulativni = BETA * inten * inten;
+    var zatez = GAMA * (21.0 / interval);
+    var regrust = RO * sq(Math.max(0.0, interval - T_REF));
+    return ucinek - akutni - kumulativni - zatez - regrust;
+  }
+
+  // --- Ostatni krajiny (zrcadlene v hriste.py) ----------------------------
+  // 1D-1: pacient pri intervalu 21 dni z prednasky - jeden kopec.
+  function rezPacienta(d) { return skorePacienta(d, INTERVAL_OPT); }
+  // 1D-2: tri hrboly skoro stejne vysky - rozdily jsou velikosti sumu.
+  function triHrboly(d) {
+    return 33.0 * Math.exp(-sq((d - 30.0) / 6.0))
+         + 36.0 * Math.exp(-sq((d - 55.0) / 8.0))
+         + 38.0 * Math.exp(-sq((d - 82.0) / 6.0))
+         - 0.002 * sq(d - 60.0);
+  }
+  // 1D-3: plosina a sraz - nejlepsi davka lezi blizko hrany toxicity.
+  function plosina(d) {
+    return 38.0 * (1.0 - Math.exp(-(d - 20.0) / 15.0))
+         - 60.0 / (1.0 + Math.exp(-(d - 88.0) / 2.5));
+  }
+  // 2D-2: siroky nizky kopec vlevo nahore a uzky vysoky vrchol vpravo dole.
+  function dvaKopce(d, t) {
+    return 30.0 * Math.exp(-sq((d - 52.0) / 14.0) - sq((t - 30.0) / 5.0))
+         + 42.0 * Math.exp(-sq((d - 84.0) / 7.0) - sq((t - 14.0) / 3.0))
+         - 0.004 * sq(d - 60.0) - 0.03 * sq(t - 22.0);
+  }
+  // 2D-3: hrbet podel uhlopricky d/T = 3.
+  function hrbet(d, t) {
+    return 45.0 * Math.exp(-sq((d / t - 3.0) / 0.4))
+         - 0.05 * sq(t - 24.0) - 0.002 * sq(d - 70.0);
+  }
+
+  var MEZE = { d: [20.0, 100.0], t: [10.0, 35.0] };
+  var OSA_SKORE = [-30.0, 60.0];   // svisla osa 1D krajin (pevna, at neprozradi maximum)
+  var SIGMA_SUM = 2.0;
+  var MRIZKA = 401;                // optimum se hleda na mrizce MRIZKA bodu na osu
+
+  var KRAJINY = [
+    { jmeno: "Krajina 1D-1", popis: "pacient z přednášky při 21 dnech, jeden kopec", dim: 1, rozpocet: 6, skore: rezPacienta },
+    { jmeno: "Krajina 1D-2", popis: "tři hrboly skoro stejné výšky", dim: 1, rozpocet: 6, skore: triHrboly },
+    { jmeno: "Krajina 1D-3", popis: "plošina a sráz toxicity", dim: 1, rozpocet: 6, skore: plosina },
+    { jmeno: "Krajina 2D-1", popis: "simulátor pacienta z přednášky, jeden kopec", dim: 2, rozpocet: 12, skore: skorePacienta },
+    { jmeno: "Krajina 2D-2", popis: "dva kopce – široký nízký a úzký vysoký", dim: 2, rozpocet: 12, skore: dvaKopce },
+    { jmeno: "Krajina 2D-3", popis: "hřbet podél úhlopříčky d/T = 3", dim: 2, rozpocet: 12, skore: hrbet },
+  ];
+  var VYCHOZI = 0;                 // hra se otevre na pacientovi v 1D (tam algoritmus optimum najde)
+
+  function hledejNaMrizce(kr) {
+    var nej = { d: NaN, t: NaN, hodnota: -Infinity }, min = Infinity;
+    var nt = kr.dim === 1 ? 1 : MRIZKA;
+    for (var i = 0; i < MRIZKA; i++) {
+      var d = MEZE.d[0] + (MEZE.d[1] - MEZE.d[0]) * i / (MRIZKA - 1);
+      for (var j = 0; j < nt; j++) {
+        var t = kr.dim === 1 ? INTERVAL_OPT
+              : MEZE.t[0] + (MEZE.t[1] - MEZE.t[0]) * j / (MRIZKA - 1);
+        var s = kr.skore(d, t);
+        if (s > nej.hodnota) nej = { d: d, t: t, hodnota: s };
+        if (s < min) min = s;
+      }
+    }
+    return { d: nej.d, t: nej.t, hodnota: nej.hodnota, min: min };
+  }
+  KRAJINY.forEach(function (k) { k.optimum = hledejNaMrizce(k); });
+
+  // Startovni body: prvni N_START z hriste.navrh_seed_nula() (seed 0), i se
+  // sumem tehdejsich mereni, takze vsichni zacinaji ze stejnych tri cisel.
+  // 1D krajiny berou davky tychz bodu.
+  var N_START = 3;
+  var START = [
+    { d: 70.95693498571634, t: 16.744667844096757, sum: -1.2465489250747055 },
+    { d: 23.277881914895573, t: 10.413190888213228, sum: 0.0826519586944876 },
+    { d: 85.06161913602179, t: 32.81888943194304, sum: -4.65006154927767 },
+    { d: 68.53086206137439, t: 28.23741402459996, sum: -0.4375833278650916 },
+    { d: 63.48999931723383, t: 33.376810594694206, sum: -2.4918218945061312 },
+  ].slice(0, N_START);
+
+  function gauss() {
+    // Box-Muller; sum neni seedovany - kazda hra je novy pacient.
+    var u = 0, v = 0;
+    while (u === 0) u = Math.random();
+    while (v === 0) v = Math.random();
+    return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+  }
+
+  // --- Gaussovsky proces (prepis mini_bo.gp_posterior) --------------------
+  // Vstupy jsou v jednotkovem intervalu nebo ctverci; jadro RBF s pevnou
+  // delkovou skalou a amplitudou jako v mini_bo. Ve 2D je delka 0,38 (jako
+  // mini_bo), v 1D jsou hrboly uzsi, proto 0,15.
+  var AMPLITUDA = 43.0, KAPA = 2.0;
+  var DELKA = { 1: 0.15, 2: 0.38 };
+
+  function cholesky(a) {
+    var n = a.length, l = a.map(function () { return new Float64Array(n); });
+    for (var i = 0; i < n; i++) {
+      for (var j = 0; j <= i; j++) {
+        var s = a[i][j];
+        for (var k = 0; k < j; k++) s -= l[i][k] * l[j][k];
+        l[i][j] = i === j ? Math.sqrt(s) : s / l[j][j];
+      }
+    }
+    return l;
+  }
+  function choleskyResic(l, b) {
+    var n = l.length, z = new Float64Array(n), x = new Float64Array(n), i, k, s;
+    for (i = 0; i < n; i++) {
+      s = b[i];
+      for (k = 0; k < i; k++) s -= l[i][k] * z[k];
+      z[i] = s / l[i][i];
+    }
+    for (i = n - 1; i >= 0; i--) {
+      s = z[i];
+      for (k = i + 1; k < n; k++) s -= l[k][i] * x[k];
+      x[i] = s / l[i][i];
+    }
+    return x;
+  }
+  function rbf(a, b, delka) {
+    var d2 = 0;
+    for (var k = 0; k < a.length; k++) d2 += sq(a[k] - b[k]);
+    return AMPLITUDA * AMPLITUDA * Math.exp(-0.5 * d2 / (delka * delka));
+  }
+  // xData: pole bodu v jednotkove krychli, yData: pole, xDotaz: pole bodu.
+  // Vraci {mu: [...], sigma: [...]}.
+  function gpPosterior(xData, yData, xDotaz, delka) {
+    var n = xData.length;
+    var prumer = yData.reduce(function (a, b) { return a + b; }, 0) / n;
+    var kk = xData.map(function (xi, i) {
+      return xData.map(function (xj, j) {
+        return rbf(xi, xj, delka) + (i === j ? SIGMA_SUM * SIGMA_SUM + 1e-8 : 0);
+      });
+    });
+    var l = cholesky(kk);
+    var alfa = choleskyResic(l, yData.map(function (y) { return y - prumer; }));
+    var mu = [], sigma = [];
+    xDotaz.forEach(function (q) {
+      var ks = xData.map(function (xi) { return rbf(xi, q, delka); });
+      var v = choleskyResic(l, ks);
+      var m = prumer, rozptyl = AMPLITUDA * AMPLITUDA;
+      for (var i = 0; i < n; i++) { m += ks[i] * alfa[i]; rozptyl -= ks[i] * v[i]; }
+      mu.push(m); sigma.push(Math.sqrt(Math.max(rozptyl, 1e-12)));
+    });
+    return { mu: mu, sigma: sigma };
+  }
+  // Akvizice UCB: index kandidata s nejvetsim mu + KAPA sigma (prvni pri shode, jako np.argmax).
+  function argmaxUcb(mu, sigma) {
+    var nejI = 0, nejV = -Infinity;
+    for (var i = 0; i < mu.length; i++) {
+      var v = mu[i] + KAPA * sigma[i];
+      if (v > nejV) { nejV = v; nejI = i; }
+    }
+    return nejI;
+  }
+
+  var KRIVKA_N = 160;               // 1D: kandidati i krivka modelu na KRIVKA_N + 1 bodech
+  function mrizka1d() {
+    var g = [];
+    for (var i = 0; i <= KRIVKA_N; i++) g.push([i / KRIVKA_N]);
+    return g;
+  }
+  // Pro kontrolu v hriste.py: kam UCB posle prvni mereni v 1D krajine k.
+  function prvniKrok1d(k) {
+    var kr = KRAJINY[k];
+    var x = START.map(function (p) { return [(p.d - MEZE.d[0]) / (MEZE.d[1] - MEZE.d[0])]; });
+    var y = START.map(function (p) { return kr.skore(p.d, INTERVAL_OPT) + p.sum; });
+    var ms = gpPosterior(x, y, mrizka1d(), DELKA[1]);
+    return argmaxUcb(ms.mu, ms.sigma);
+  }
+
+  // Vystaveno pro hriste.py --zkontroluj.
+  window.hraAkvizice = { KRAJINY: KRAJINY, START: START, N_START: N_START, VYCHOZI: VYCHOZI,
+    BETA: BETA, GAMA: GAMA, MEZE: MEZE, MRIZKA: MRIZKA, INTERVAL_OPT: INTERVAL_OPT,
+    SIGMA_SUM: SIGMA_SUM, KAPA: KAPA, gpPosterior: gpPosterior, DELKA: DELKA,
+    AMPLITUDA: AMPLITUDA, prvniKrok1d: prvniKrok1d };
+
+  // --- Stranka -------------------------------------------------------------
+  var koren = document.getElementById("hra-hriste");
+  if (!koren) return;
+
+  var el = function (id) { return document.getElementById("hra-" + id); };
+  var platno = el("platno"), obal = el("obal");
+  var ctx = platno.getContext("2d");
+  var stavEl = el("stav"), zapisTelo = el("zapis").querySelector("tbody");
+  var vysledekEl = el("vysledek");
+  var kurzorEl = el("kurzor"), reseniEl = el("reseni");
+  var boTlacitko = el("spust-bo"), vysledekBoEl = el("vysledek-bo");
+  var tlacitkaKrajin = Array.prototype.slice.call(koren.querySelectorAll("[data-krajina]"));
+
+  var BARVA = { text: "#1c1c1e", tlum: "#5c5c66", start: "#c73e1d", vlastni: "#d9822b",
+                bo: "#1a7f37", krivka: "#2171b5" };
+  var PISMO = '"Source Sans Pro", "Segoe UI", system-ui, sans-serif';
+  var OKRAJ = { vlevo: 58, vpravo: 16, nahore: 14, dole: 46 };
+  var sirka = 0, vyska = 0;          // CSS pixely celeho platna
+  var graf = { x: 0, y: 0, w: 0, h: 0 };
+  var krajinaObr = null;             // offscreen platno se skutecnym skore (2D)
+  var stav;                          // viz reset()
+  var animace = null;
+
+  // Cislo s desetinnou carkou a skutecnym minusem.
+  function cislo(v, mist) {
+    var m = mist === undefined ? 1 : mist;
+    var s = v.toFixed(m);
+    if (Number(s) === 0) s = (0).toFixed(m);
+    return s.replace(".", ",").replace("-", "−");
+  }
+
+  function krajina() { return KRAJINY[stav.krajina]; }
+  function je1d() { return krajina().dim === 1; }
+  function skore(d, t) { return krajina().skore(d, t); }
+  function zastavAnimaci() { if (animace) { clearInterval(animace); animace = null; } }
+
+  function reset() {
+    var index = stav ? stav.krajina : VYCHOZI;
+    var kr = KRAJINY[index];
+    zastavAnimaci();
+    stav = {
+      krajina: index,
+      rozpocet: kr.rozpocet,
+      body: START.map(function (p, i) {
+        var t = kr.dim === 1 ? INTERVAL_OPT : p.t;
+        return { d: p.d, t: t, y: kr.skore(p.d, t) + p.sum, stitek: String(i + 1), druh: "start" };
+      }),
+      reseni: false,
+      bo: null,                        // viz spustBayesovskouOptimalizaci()
+      snimek: 0,
+    };
+    reseniEl.open = false;
+    krajinaObr = null;
+    koren.classList.toggle("hra-1d", kr.dim === 1);
+    tlacitkaKrajin.forEach(function (b, i) {
+      b.classList.toggle("aktivni", i === index);
+      b.setAttribute("aria-pressed", i === index ? "true" : "false");
+    });
+    vysledekEl.hidden = true;
+    vysledekBoEl.hidden = true;
+    vykresliZapis();
+    aktualizujStav();
+    kresli();
+  }
+
+  function vyberKrajinu(index) {
+    stav.krajina = index;
+    reset();
+  }
+
+  // Data <-> pixely. V 1D je svisla osa skore.
+  function rozsahY() { return je1d() ? OSA_SKORE : MEZE.t; }
+  function naPixel(d, v) {
+    var r = rozsahY();
+    return [graf.x + (d - MEZE.d[0]) / (MEZE.d[1] - MEZE.d[0]) * graf.w,
+            graf.y + graf.h - (v - r[0]) / (r[1] - r[0]) * graf.h];
+  }
+  function naData(x, y) {
+    var r = rozsahY();
+    return [MEZE.d[0] + (x - graf.x) / graf.w * (MEZE.d[1] - MEZE.d[0]),
+            r[0] + (graf.y + graf.h - y) / graf.h * (r[1] - r[0])];
+  }
+  function uvnitr(d, v) {
+    var r = rozsahY();
+    return d >= MEZE.d[0] && d <= MEZE.d[1] && v >= r[0] && v <= r[1];
+  }
+  // Fyzikalni jednotky <-> jednotkova krychle modelu.
+  function naJednotkovou(p) {
+    var u = [(p.d - MEZE.d[0]) / (MEZE.d[1] - MEZE.d[0])];
+    if (!je1d()) u.push((p.t - MEZE.t[0]) / (MEZE.t[1] - MEZE.t[0]));
+    return u;
+  }
+  function zJednotkove(u) {
+    return { d: MEZE.d[0] + u[0] * (MEZE.d[1] - MEZE.d[0]),
+             t: je1d() ? INTERVAL_OPT : MEZE.t[0] + u[1] * (MEZE.t[1] - MEZE.t[0]) };
+  }
+
+  // --- Bayesovska optimalizace (smycka mini_bo, UCB s kapa 2) -------------
+  // Zacne ze stejnych tri bodu, utrati stejny rozpocet, jedno zasumene mereni
+  // na krok. V 1D si kazdy snimek pamatuje model na mrizce, aby animace
+  // ukazala, jak se nejistota zmensuje.
+  function nahodniKandidati2d(pocet) {
+    var c = [];
+    for (var i = 0; i < pocet; i++) c.push([Math.random(), Math.random()]);
+    return c;
+  }
+
+  function spustBayesovskouOptimalizaci() {
+    var delka = DELKA[krajina().dim];
+    var body = stav.body.filter(function (p) { return p.druh === "start"; })
+      .map(function (p) { return { d: p.d, t: p.t, y: p.y, stitek: p.stitek, druh: p.druh }; });
+    var snimky = [];
+    var mrizka = je1d() ? mrizka1d() : null;
+    var x, y, ms;
+    for (var krok = 0; krok < stav.rozpocet; krok++) {
+      x = body.map(naJednotkovou); y = body.map(function (p) { return p.y; });
+      var kandidati = je1d() ? mrizka : nahodniKandidati2d(2000);
+      ms = gpPosterior(x, y, kandidati, delka);
+      var dalsi = zJednotkove(kandidati[argmaxUcb(ms.mu, ms.sigma)]);
+      snimky.push(je1d() ? { mu: ms.mu, sigma: ms.sigma, dalsi: dalsi.d } : { dalsi: dalsi });
+      body.push({ d: dalsi.d, t: dalsi.t, y: skore(dalsi.d, dalsi.t) + SIGMA_SUM * gauss(),
+                  stitek: "B" + (krok + 1), druh: "bo" });
+    }
+    // Konecny model a jeho doporuceni: argmax aposteriorni stredni hodnoty
+    // (mini_bo.nejlepsi_z_modelu), na mrizce, aby bylo deterministicke.
+    x = body.map(naJednotkovou); y = body.map(function (p) { return p.y; });
+    var konecna = mrizka;
+    if (!je1d()) {
+      konecna = [];
+      for (var i = 0; i <= 80; i++) for (var j = 0; j <= 80; j++) konecna.push([i / 80, j / 80]);
+    }
+    ms = gpPosterior(x, y, konecna, delka);
+    var doporI = 0;
+    for (var k = 1; k < konecna.length; k++) if (ms.mu[k] > ms.mu[doporI]) doporI = k;
+    snimky.push(je1d() ? { mu: ms.mu, sigma: ms.sigma, dalsi: null } : { dalsi: null });
+    var doporuceni = zJednotkove(konecna[doporI]);
+    doporuceni.mu = ms.mu[doporI];
+    stav.bo = { body: body.filter(function (p) { return p.druh === "bo"; }),
+                snimky: snimky, doporuceni: doporuceni };
+    vykresliVysledekBo();
+    // Jeden snimek na mereni, zastavi se na poslednim; v 1D s pasem modelu,
+    // ve 2D jen body a kolecko kolem dalsiho. Dalsi kliknuti = novy beh.
+    stav.snimek = 0;
+    zastavAnimaci();
+    animace = setInterval(function () {
+      stav.snimek += 1;
+      if (stav.snimek >= snimky.length - 1) zastavAnimaci();
+      kresli();
+    }, 1800);
+    kresli();
+  }
+
+  // --- Kresleni ------------------------------------------------------------
+  function zmenVelikost() {
+    var dpr = window.devicePixelRatio || 1;
+    var cs = getComputedStyle(obal);
+    var dostupne = obal.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    sirka = Math.max(260, Math.min(Math.floor(dostupne), 820));
+    vyska = Math.round(sirka * (sirka < 480 ? 0.75 : 0.6));
+    platno.style.width = sirka + "px";
+    platno.style.height = vyska + "px";
+    platno.width = Math.round(sirka * dpr);
+    platno.height = Math.round(vyska * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    graf = { x: OKRAJ.vlevo, y: OKRAJ.nahore,
+             w: sirka - OKRAJ.vlevo - OKRAJ.vpravo, h: vyska - OKRAJ.nahore - OKRAJ.dole };
+    krajinaObr = null;
+    if (stav) kresli();
+  }
+
+  // Modra skala (jako "Blues"), u v [0, 1].
+  function modre(u) {
+    var zastavky = [[247, 251, 255], [198, 219, 239], [107, 174, 214], [33, 113, 181], [8, 48, 107]];
+    var s = Math.min(Math.max(u, 0), 1) * (zastavky.length - 1);
+    var i = Math.min(Math.floor(s), zastavky.length - 2), f = s - i;
+    return zastavky[i].map(function (a, k) { return Math.round(a + (zastavky[i + 1][k] - a) * f); });
+  }
+
+  // Vyplnene vrstevnicove pasy skutecneho skore (2D), jednou na krajinu a velikost.
+  function postavKrajinu() {
+    var dpr = window.devicePixelRatio || 1;
+    var nx = Math.round(graf.w * dpr), ny = Math.round(graf.h * dpr);
+    var off = document.createElement("canvas");
+    off.width = nx; off.height = ny;
+    var obr = off.getContext("2d").createImageData(nx, ny);
+    var opt = krajina().optimum;
+    var hi = opt.hodnota, lo = Math.max(opt.min, hi - 80.0);
+    var PASY = 14;
+    for (var j = 0; j < ny; j++) {
+      var t = MEZE.t[1] - (j + 0.5) / ny * (MEZE.t[1] - MEZE.t[0]);
+      for (var i = 0; i < nx; i++) {
+        var d = MEZE.d[0] + (i + 0.5) / nx * (MEZE.d[1] - MEZE.d[0]);
+        var pas = Math.floor((skore(d, t) - lo) / (hi - lo) * PASY) / PASY;
+        var c = modre(pas), k = (j * nx + i) * 4;
+        obr.data[k] = c[0]; obr.data[k + 1] = c[1]; obr.data[k + 2] = c[2]; obr.data[k + 3] = 255;
+      }
+    }
+    off.getContext("2d").putImageData(obr, 0, 0);
+    krajinaObr = off;
+  }
+
+  function orizniNaGraf() { ctx.beginPath(); ctx.rect(graf.x, graf.y, graf.w, graf.h); ctx.clip(); }
+
+  function textSOkrajem(text, x, y, barva, pismo) {
+    ctx.font = pismo;
+    ctx.lineWidth = 3; ctx.strokeStyle = "rgba(255,255,255,0.85)"; ctx.lineJoin = "round";
+    ctx.strokeText(text, x, y);
+    ctx.fillStyle = barva; ctx.fillText(text, x, y);
+  }
+
+  // Skutecna krivka (1D).
+  function kresliKrivku() {
+    ctx.save(); orizniNaGraf();
+    ctx.beginPath();
+    for (var i = 0; i <= 300; i++) {
+      var d = MEZE.d[0] + (MEZE.d[1] - MEZE.d[0]) * i / 300;
+      var p = naPixel(d, skore(d, INTERVAL_OPT));
+      if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+    }
+    ctx.strokeStyle = BARVA.krivka; ctx.lineWidth = 2.2; ctx.stroke();
+    ctx.restore();
+  }
+
+  // Model jednoho snimku animace (1D): stredni hodnota, pas mu +- 2 sigma
+  // a bod, kam akvizice posle dalsi mereni - vrchol pasu.
+  function kresliModel(snimek) {
+    ctx.save(); orizniNaGraf();
+    var xs = [];
+    for (var i = 0; i <= KRIVKA_N; i++) xs.push(MEZE.d[0] + (MEZE.d[1] - MEZE.d[0]) * i / KRIVKA_N);
+    var p;
+    ctx.beginPath();
+    xs.forEach(function (d, i) {
+      p = naPixel(d, snimek.mu[i] + KAPA * snimek.sigma[i]);
+      if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+    });
+    for (i = xs.length - 1; i >= 0; i--) {
+      p = naPixel(xs[i], snimek.mu[i] - KAPA * snimek.sigma[i]);
+      ctx.lineTo(p[0], p[1]);
+    }
+    ctx.closePath();
+    ctx.fillStyle = "rgba(26, 127, 55, 0.16)"; ctx.fill();
+    ctx.beginPath();
+    xs.forEach(function (d, i) {
+      p = naPixel(d, snimek.mu[i]);
+      if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+    });
+    ctx.strokeStyle = BARVA.bo; ctx.lineWidth = 2; ctx.stroke();
+    if (snimek.dalsi !== null) {
+      var x = naPixel(snimek.dalsi, 0)[0];
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath(); ctx.moveTo(x, graf.y); ctx.lineTo(x, graf.y + graf.h);
+      ctx.strokeStyle = BARVA.bo; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.textAlign = x > graf.x + graf.w * 0.7 ? "right" : "left";
+      ctx.textBaseline = "top";
+      textSOkrajem("další: vrchol pásu", x + (ctx.textAlign === "left" ? 6 : -6),
+                   graf.y + 6, BARVA.bo, "bold 12px " + PISMO);
+    }
+    ctx.restore();
+  }
+
+  function kresliHvezdu(cx, cy, r, barva) {
+    ctx.beginPath();
+    for (var i = 0; i < 10; i++) {
+      var rad = i % 2 === 0 ? r : r * 0.45, a = -Math.PI / 2 + i * Math.PI / 5;
+      ctx.lineTo(cx + rad * Math.cos(a), cy + rad * Math.sin(a));
+    }
+    ctx.closePath();
+    ctx.fillStyle = barva; ctx.fill();
+  }
+
+  function barvaRamu(p) { return BARVA[p.druh]; }
+
+  // V 1D je mereni svisly sloupek od spodku grafu do namerene hodnoty, s
+  // cepickou, obarveny podle hodnoty; cislo mereni je u paty, hodnota nad
+  // cepickou, aby se popisky nehromadily.
+  function kresliSloupek(p, nejlepsi) {
+    var xy = naPixel(p.d, p.y), x = xy[0], yVrch = xy[1];
+    var zdvih = p.zdvih || 0, yPata = graf.y + graf.h;
+    var c = p.barva, ram = barvaRamu(p), jeNej = p === nejlepsi;
+    ctx.beginPath(); ctx.moveTo(x, yPata); ctx.lineTo(x, yVrch);
+    ctx.strokeStyle = "rgb(" + c.join(",") + ")"; ctx.lineWidth = jeNej ? 7 : 5; ctx.stroke();
+    ctx.globalAlpha = 0.9;
+    ctx.beginPath(); ctx.moveTo(x, yPata); ctx.lineTo(x, yVrch);
+    ctx.strokeStyle = ram; ctx.lineWidth = jeNej ? 2.4 : 1.2; ctx.stroke();
+    ctx.globalAlpha = 1;
+    ctx.beginPath(); ctx.moveTo(x - 7, yVrch); ctx.lineTo(x + 7, yVrch);
+    ctx.strokeStyle = ram; ctx.lineWidth = jeNej ? 3.5 : 2.5; ctx.stroke();
+    ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+    if (zdvih) {
+      ctx.beginPath(); ctx.moveTo(x, yVrch); ctx.lineTo(x, yVrch - zdvih);
+      ctx.strokeStyle = "rgba(0,0,0,0.25)"; ctx.lineWidth = 1; ctx.stroke();
+    }
+    var xt = Math.min(Math.max(x, graf.x + 14), graf.x + graf.w - 14);   // popisek nepreleze okraj
+    textSOkrajem(cislo(p.y), xt, yVrch - 4 - zdvih, BARVA.start,
+                 (jeNej ? "bold " : "") + "12px " + PISMO);
+    textSOkrajem(p.stitek, xt, yPata - 3 - (zdvih ? 12 : 0), BARVA.tlum, "11px " + PISMO);
+  }
+
+  function kresliBod(p, nejlepsi) {
+    if (je1d()) { kresliSloupek(p, nejlepsi); return; }
+    var xy = naPixel(p.d, p.t), x = xy[0], y = xy[1];
+    ctx.beginPath(); ctx.arc(x, y, 8, 0, 2 * Math.PI);
+    ctx.fillStyle = "rgb(" + p.barva.join(",") + ")"; ctx.fill();
+    ctx.lineWidth = p === nejlepsi ? 3.2 : 1.6;
+    ctx.strokeStyle = barvaRamu(p); ctx.stroke();
+    var vpravo = x > graf.x + graf.w * 0.88;          // u prave hrany popisek vlevo od bodu
+    var xt = vpravo ? x - 10 : x + 10;
+    ctx.textAlign = vpravo ? "right" : "left"; ctx.textBaseline = "bottom";
+    textSOkrajem(cislo(p.y), xt, y - 3, BARVA.start, "12px " + PISMO);
+    ctx.textBaseline = "top";
+    textSOkrajem(p.stitek, xt, y + 3, BARVA.tlum, "11px " + PISMO);
+  }
+
+  function kresli() {
+    var jedna = je1d(), bo = stav.bo, sBo = bo !== null, i, p;
+    ctx.clearRect(0, 0, sirka, vyska);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(graf.x, graf.y, graf.w, graf.h);
+    if (stav.reseni && !jedna) {
+      if (!krajinaObr) postavKrajinu();
+      ctx.drawImage(krajinaObr, graf.x, graf.y, graf.w, graf.h);
+    }
+    // mrizka a popisky os
+    ctx.strokeStyle = "rgba(0,0,0,0.12)"; ctx.lineWidth = 1;
+    ctx.font = "12px " + PISMO; ctx.fillStyle = BARVA.text;
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    var r = rozsahY();
+    var krokD = graf.w < 360 ? 20 : 10;
+    for (var d = 20; d <= 100; d += krokD) {
+      var x = naPixel(d, r[0])[0];
+      ctx.beginPath(); ctx.moveTo(x, graf.y); ctx.lineTo(x, graf.y + graf.h); ctx.stroke();
+      ctx.fillText(String(d), x, graf.y + graf.h + 6);
+    }
+    ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    var krok = jedna ? 10 : 5;
+    for (var v = r[0]; v <= r[1] + 1e-9; v += krok) {
+      var y = naPixel(MEZE.d[0], v)[1];
+      ctx.beginPath(); ctx.moveTo(graf.x, y); ctx.lineTo(graf.x + graf.w, y); ctx.stroke();
+      if (!jedna || v % 20 === 0) ctx.fillText(cislo(v, 0), graf.x - 8, y);
+    }
+    ctx.strokeStyle = BARVA.text;
+    ctx.strokeRect(graf.x + 0.5, graf.y + 0.5, graf.w - 1, graf.h - 1);
+    ctx.fillStyle = BARVA.text;
+    ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+    ctx.fillText("dávka na cyklus d [mg/m²]" + (jedna && graf.w > 380 ? "  (interval pevně 21 dní)" : ""),
+                 graf.x + graf.w / 2, vyska - 4);
+    ctx.save();
+    ctx.translate(14, graf.y + graf.h / 2); ctx.rotate(-Math.PI / 2);
+    ctx.textBaseline = "top";
+    ctx.fillText(jedna ? "naměřené skóre [body]" : "interval mezi cykly T [dny]", 0, 0);
+    ctx.restore();
+
+    if (stav.reseni && jedna) kresliKrivku();
+    if (sBo && jedna) kresliModel(bo.snimky[stav.snimek]);
+
+    if (stav.reseni) {
+      var opt = krajina().optimum;
+      var s = naPixel(opt.d, jedna ? opt.hodnota : opt.t);
+      kresliHvezdu(s[0], s[1], 11, BARVA.text);
+      ctx.textAlign = s[0] > graf.x + graf.w * 0.75 ? "right" : "left";
+      ctx.textBaseline = "bottom";
+      textSOkrajem("nejlépe " + cislo(opt.hodnota), s[0] + (ctx.textAlign === "left" ? 12 : -12),
+                   s[1] - 6, BARVA.text, "bold 13px " + PISMO);
+    }
+
+    // Body jsou vyplnene modrou skalou natazenou jen pres NAMERENE hodnoty
+    // (nejnizsi svetla, nejvyssi tmava), takze barvy neprozradi, jak vysoko
+    // krajina saha. S bayesovskou optimalizaci na obrazovce ustoupi vlastni
+    // body studenta strojovym, zelene oramovanym, tolika, kolik jich snimek ma.
+    var boVidet = sBo ? bo.body.slice(0, stav.snimek) : [];
+    var vlastni = sBo ? stav.body.filter(function (q) { return q.druh === "start"; }) : stav.body;
+    var videt = vlastni.concat(boVidet);
+    var yLo = Math.min.apply(null, videt.map(function (q) { return q.y; }));
+    var yHi = Math.max.apply(null, videt.map(function (q) { return q.y; }));
+    videt.forEach(function (q) {
+      var u = yHi > yLo ? (q.y - yLo) / (yHi - yLo) : 0.5;
+      q.barva = modre(0.08 + 0.92 * u);
+    });
+    if (jedna) {
+      // Sloupky blize nez sirka popisku maji popisky ve stridave vysce.
+      var serazene = videt.slice().sort(function (a, b) { return a.d - b.d; });
+      var predX = -Infinity, predZdvih = 0;
+      serazene.forEach(function (q) {
+        var qx = naPixel(q.d, 0)[0];
+        q.zdvih = qx - predX < 34 ? (predZdvih ? 0 : 14) : 0;
+        predX = qx; predZdvih = q.zdvih;
+      });
+    }
+    var nejlepsi = sBo ? null : nejlepsiBod();
+    vlastni.forEach(function (q) { kresliBod(q, nejlepsi); });
+    boVidet.forEach(function (q) { kresliBod(q, null); });
+    if (sBo && !jedna && bo.snimky[stav.snimek].dalsi) {
+      var n = bo.snimky[stav.snimek].dalsi, np = naPixel(n.d, n.t);
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.arc(np[0], np[1], 12, 0, 2 * Math.PI);
+      ctx.strokeStyle = BARVA.bo; ctx.lineWidth = 2; ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.textAlign = np[0] > graf.x + graf.w * 0.8 ? "right" : "left"; ctx.textBaseline = "bottom";
+      textSOkrajem("další", np[0] + (ctx.textAlign === "left" ? 15 : -15), np[1] + 5,
+                   BARVA.bo, "bold 12px " + PISMO);
+    }
+    if (sBo && stav.snimek === bo.snimky.length - 1) {
+      var rec = bo.doporuceni, rp = naPixel(rec.d, jedna ? rec.mu : rec.t);
+      ctx.strokeStyle = BARVA.bo; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(rp[0] - 8, rp[1] - 8); ctx.lineTo(rp[0] + 8, rp[1] + 8);
+      ctx.moveTo(rp[0] - 8, rp[1] + 8); ctx.lineTo(rp[0] + 8, rp[1] - 8); ctx.stroke();
+      ctx.textAlign = rp[0] > graf.x + graf.w * 0.75 ? "right" : "left"; ctx.textBaseline = "top";
+      textSOkrajem("doporučení modelu", rp[0] + (ctx.textAlign === "left" ? 11 : -11), rp[1] + 5,
+                   BARVA.bo, "bold 12px " + PISMO);
+    }
+  }
+
+  // --- Logika hry ----------------------------------------------------------
+  function nejlepsiZ(body) {
+    return body.reduce(function (a, b) { return b.y > a.y ? b : a; }, body[0]);
+  }
+  function nejlepsiBod() { return nejlepsiZ(stav.body); }
+  function utraceno() { return stav.body.filter(function (p) { return p.druh === "vlastni"; }).length; }
+  function kde(p) {
+    return je1d() ? cislo(p.d) + " mg/m²" : "(" + cislo(p.d) + " mg/m²; " + cislo(p.t) + " dne)";
+  }
+
+  function aktualizujStav() {
+    var zbyva = stav.rozpocet - utraceno(), nej = nejlepsiBod();
+    var nejText = "Nejlepší naměřené skóre: <b>" + cislo(nej.y, 2) + "</b> při " + kde(nej) + ".";
+    if (zbyva > 0) {
+      stavEl.innerHTML = "Klikni do " + (je1d() ? "grafu" : "mapy")
+        + ". Zbývá <b>" + zbyva + "</b> z " + stav.rozpocet + " měření. " + nejText;
+    } else {
+      stavEl.innerHTML = "<b>Měření došla.</b> " + nejText + " Zapiš si, jakou "
+        + (je1d() ? "dávku" : "kombinaci") + " doporučíš a podle čeho jsi vybíral(a). "
+        + "Pak otevři řešení pod tabulkou.";
+    }
+  }
+
+  function vykresliZapis() {
+    zapisTelo.innerHTML = "";
+    stav.body.forEach(function (p) {
+      var tr = document.createElement("tr");
+      var pravda = stav.reseni ? cislo(skore(p.d, p.t), 2) : "?";
+      tr.innerHTML = "<td>" + p.stitek + "</td><td>" + cislo(p.d) + "</td>"
+        + '<td class="hra-sloupec-t">' + cislo(p.t) + "</td>"
+        + "<td>" + cislo(p.y, 2) + "</td><td>" + pravda + "</td>";
+      if (p.druh === "vlastni") tr.classList.add("hra-vlastni");
+      zapisTelo.appendChild(tr);
+    });
+  }
+
+  function vykresliVysledek() {
+    if (!stav.reseni) { vysledekEl.hidden = true; return; }
+    var kr = krajina(), opt = kr.optimum, nej = nejlepsiBod();
+    var pravdaNej = skore(nej.d, nej.t);
+    vysledekEl.innerHTML =
+      '<table class="hra-souhrn">'
+      + "<tr><th>skutečně nejlepší (" + kr.popis + ")</th><td><b>"
+      + cislo(opt.hodnota, 2) + "</b> při " + kde(opt) + "</td></tr>"
+      + "<tr><th>tvoje nejlepší měření</th><td>" + cislo(nej.y, 2) + " při " + kde(nej)
+      + ", skutečně <b>" + cislo(pravdaNej, 2) + "</b></td></tr>"
+      + "</table>"
+      + "<p>Šel jsi za <b>vysokými čísly</b>, nebo tam, kde se <b>ještě neměřilo</b>?</p>";
+    vysledekEl.hidden = false;
+  }
+
+  function vykresliVysledekBo() {
+    var bo = stav.bo;
+    if (!bo) { vysledekBoEl.hidden = true; return; }
+    var rec = bo.doporuceni;
+    var ty = "";
+    if (utraceno()) {
+      var nej = nejlepsiBod();
+      ty = "<tr><th>tvoje nejlepší měření</th><td>" + kde(nej) + ", skutečně <b>"
+        + cislo(skore(nej.d, nej.t), 2) + "</b></td></tr>";
+    }
+    vysledekBoEl.innerHTML =
+      "<p>Zelená jsou měření algoritmu"
+      + (je1d()
+        ? ", zelený pás je jeho odhad ± 2σ. Další měření jde vždy na <b>vrchol pásu</b>."
+        : ", přerušované kolečko je místo dalšího měření.")
+      + " Každý běh dopadne trochu jinak.</p>"
+      + '<table class="hra-souhrn">'
+      + "<tr><th>algoritmus doporučí</th><td>" + kde(rec) + ", skutečně <b>"
+      + cislo(skore(rec.d, rec.t), 2) + "</b></td></tr>"
+      + ty + "</table>";
+    vysledekBoEl.hidden = false;
+  }
+
+  function souradnice(udalost) {
+    var r = platno.getBoundingClientRect();
+    return naData(udalost.clientX - r.left, udalost.clientY - r.top);
+  }
+
+  platno.addEventListener("click", function (udalost) {
+    if (utraceno() >= stav.rozpocet) return;
+    var dv = souradnice(udalost);
+    if (!uvnitr(dv[0], dv[1])) return;
+    var t = je1d() ? INTERVAL_OPT : dv[1];
+    stav.body.push({ d: dv[0], t: t, y: skore(dv[0], t) + SIGMA_SUM * gauss(),
+                     stitek: String(stav.body.length + 1), druh: "vlastni" });
+    vykresliZapis();
+    vykresliVysledek();
+    aktualizujStav();
+    kresli();
+  });
+
+  platno.addEventListener("mousemove", function (udalost) {
+    var dv = souradnice(udalost);
+    if (!uvnitr(dv[0], dv[1])) { kurzorEl.textContent = " "; platno.style.cursor = "default"; return; }
+    platno.style.cursor = utraceno() < stav.rozpocet ? "crosshair" : "default";
+    var t = je1d() ? INTERVAL_OPT : dv[1];
+    var pravda = stav.reseni ? ", skutečné skóre " + cislo(skore(dv[0], t)) : "";
+    kurzorEl.textContent = "d = " + cislo(dv[0]) + " mg/m²"
+      + (je1d() ? "" : ", T = " + cislo(dv[1]) + " dne") + pravda;
+  });
+  platno.addEventListener("mouseleave", function () { kurzorEl.textContent = " "; });
+
+  // Otevrene reseni = je videt skutecna krajina a nejlepsi bod.
+  reseniEl.addEventListener("toggle", function () {
+    stav.reseni = reseniEl.open;
+    vykresliZapis();
+    vykresliVysledek();
+    kresli();
+  });
+  boTlacitko.addEventListener("click", spustBayesovskouOptimalizaci);
+  tlacitkaKrajin.forEach(function (b, i) { b.addEventListener("click", function () { vyberKrajinu(i); }); });
+  el("znovu").addEventListener("click", reset);
+  window.addEventListener("resize", zmenVelikost);
+
+  zmenVelikost();
+  reset();
+})();
+</script>
+</body>
+</html>

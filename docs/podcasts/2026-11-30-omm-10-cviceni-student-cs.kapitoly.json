@@ -1,0 +1,57 @@
+{
+ "version": "1.2.0",
+ "chapters": [
+  {
+   "startTime": 0.0,
+   "title": "Úvod: drahá černá skříňka a otázka, kam sáhnout příště"
+  },
+  {
+   "startTime": 447.74,
+   "title": "Hra: ty jsi akviziční funkce"
+  },
+  {
+   "startTime": 853.18,
+   "title": "Model: gaussovský proces na čtyřech řádcích"
+  },
+  {
+   "startTime": 1307.77,
+   "title": "Horní mez a sedm kroků smyčky"
+  },
+  {
+   "startTime": 1781.19,
+   "title": "Dva knoflíky: kapa a délka"
+  },
+  {
+   "startTime": 2211.0,
+   "title": "TPE: dobré a špatné pokusy, dvě hustoty a poměr"
+  },
+  {
+   "startTime": 2633.0,
+   "title": "Šířka hrbolku a co TPE umí a neumí"
+  },
+  {
+   "startTime": 3043.13,
+   "title": "Soutěž ve dvou proměnných: náhoda, mřížka a dvě chytré metody"
+  },
+  {
+   "startTime": 3450.81,
+   "title": "Tiskárna, která se nedá derivovat, a pět pokusů od oka"
+  },
+  {
+   "startTime": 3876.55,
+   "title": "Smyčka ask a tell: optimalizátor navrhuje, tiskárna vrací číslo"
+  },
+  {
+   "startTime": 4267.33,
+   "title": "Pět náhodných pokusů a co se děje během třiceti tisků"
+  },
+  {
+   "startTime": 4684.27,
+   "title": "Náhoda, optimalizátor a člověk, který čte hlášky"
+  },
+  {
+   "startTime": 5108.33,
+   "title": "Shrnutí a kontrolní otázky"
+  }
+ ]
+}
