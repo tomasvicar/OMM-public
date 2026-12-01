@@ -1,0 +1,65 @@
+{
+ "version": "1.2.0",
+ "chapters": [
+  {
+   "startTime": 0.0,
+   "title": "Cíle a návrat k lineární pekárně"
+  },
+  {
+   "startTime": 317.14,
+   "title": "Kde linearita praská a zakřivené vrstevnice"
+  },
+  {
+   "startTime": 590.78,
+   "title": "Kvadratické programování a mapa tříd úloh"
+  },
+  {
+   "startTime": 903.39,
+   "title": "Pekárna jako kvadratická úloha"
+  },
+  {
+   "startTime": 1246.98,
+   "title": "Ridge a klasifikátor s největším odstupem"
+  },
+  {
+   "startTime": 1583.53,
+   "title": "Bez omezení: gradient, Hessián a nejmenší čtverce"
+  },
+  {
+   "startTime": 2133.96,
+   "title": "Omezení jako pokuta a zeď"
+  },
+  {
+   "startTime": 2620.89,
+   "title": "Jedna cena a lineární poplatek"
+  },
+  {
+   "startTime": 2936.49,
+   "title": "Rovnoběžné gradienty, čtyři pravidla a komplementarita"
+  },
+  {
+   "startTime": 3402.81,
+   "title": "KKT ručně na dávce, solver a Karush"
+  },
+  {
+   "startTime": 3815.31,
+   "title": "Každá cena dá mez, hra o cenu a recept na duál"
+  },
+  {
+   "startTime": 4350.81,
+   "title": "Duál lineární úlohy a pekárna jako zrcadlo"
+  },
+  {
+   "startTime": 4874.59,
+   "title": "Nelineární duál klasifikátoru"
+  },
+  {
+   "startTime": 5230.83,
+   "title": "Silná dualita a kde končí KKT"
+  },
+  {
+   "startTime": 5607.33,
+   "title": "Shrnutí a kontrolní otázky"
+  }
+ ]
+}

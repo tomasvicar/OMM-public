@@ -1,0 +1,41 @@
+{
+ "version": "1.2.0",
+ "chapters": [
+  {
+   "startTime": 0.0,
+   "title": "Co hledáme: mřížka a náhodné hledání"
+  },
+  {
+   "startTime": 319.66,
+   "title": "Plavčík: nejkratší není nejrychlejší"
+  },
+  {
+   "startTime": 947.11,
+   "title": "Dýchání: model, jednotky a přípustnost"
+  },
+  {
+   "startTime": 2015.74,
+   "title": "Brachistochrona a diskretizace"
+  },
+  {
+   "startTime": 2616.45,
+   "title": "Radioterapie: porovnávejme přípustné plány"
+  },
+  {
+   "startTime": 3708.61,
+   "title": "Raketa: dynamika, omezení a relaxace"
+  },
+  {
+   "startTime": 4186.2,
+   "title": "Topologie: mnoho proměnných a lokální výsledek"
+  },
+  {
+   "startTime": 4793.35,
+   "title": "Hematokrit: odvození, transformace a Python"
+  },
+  {
+   "startTime": 5507.4,
+   "title": "Vlastní experimenty, kontrola a shrnutí"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "version": "1.2.0",
+ "chapters": [
+  {
+   "startTime": 0.0,
+   "title": "Úvod: od poplatku k podmínkám KKT"
+  },
+  {
+   "startTime": 466.17,
+   "title": "Dva léky bez omezení: gradient a Hessián"
+  },
+  {
+   "startTime": 936.86,
+   "title": "Limit jako nerovnost: tipni, dopočítej, ověř"
+  },
+  {
+   "startTime": 1413.35,
+   "title": "Co znamená cena limitu"
+  },
+  {
+   "startTime": 1826.6,
+   "title": "Dva léky v Pythonu a kontrola KKT"
+  },
+  {
+   "startTime": 2283.22,
+   "title": "Druhé omezení: obě aktivní"
+  },
+  {
+   "startTime": 2738.86,
+   "title": "Vakcíny: model z textu zadání"
+  },
+  {
+   "startTime": 3171.04,
+   "title": "Vakcíny: cena dodávky a vodní hladina"
+  },
+  {
+   "startTime": 3662.59,
+   "title": "Vakcíny: Hory, spravedlnost a typické chyby"
+  },
+  {
+   "startTime": 4058.19,
+   "title": "Červený praporek: oříznutý odhad složení krve"
+  },
+  {
+   "startTime": 4467.95,
+   "title": "Červený praporek: test gradientem bez solveru"
+  },
+  {
+   "startTime": 4907.16,
+   "title": "Ramanovo spektrum: tři věty, tři kusy modelu"
+  },
+  {
+   "startTime": 5360.87,
+   "title": "Ramanovo spektrum: body dotyku a volba váhy"
+  },
+  {
+   "startTime": 5820.89,
+   "title": "Shrnutí a kontrolní otázky"
+  }
+ ]
+}

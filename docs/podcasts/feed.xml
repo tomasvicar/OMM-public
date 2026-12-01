@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:podcast="https://podcastindex.org/namespace/1.0">
+  <channel>
+    <title>Optimalizační metody (MPC-OMM) · podcasty</title>
+    <link>https://tomasvicar.github.io/OMM-public/</link>
+    <atom:link href="https://tomasvicar.github.io/OMM-public/podcasts/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Studentské podcasty k přednáškám a cvičením předmětu Optimalizační metody (MPC-OMM, FEKT VUT): rozhovor dvou syntetických hlasů v češtině. Generováno pomocí AI, doplňuje výuku, nenahrazuje ji.</description>
+    <language>cs</language>
+    <lastBuildDate>Tue, 13 Oct 2026 12:01:00 +0200</lastBuildDate>
+    <itunes:author>Tomáš Vičar</itunes:author>
+    <itunes:category text="Education"/>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:type>episodic</itunes:type>
+    <item>
+      <title>Týden 4 · Cvičení: Gradientní metody</title>
+      <description>Cvičení 4. týdne předmětu MPC-OMM jako rozhovor Petra a Jany. Generováno pomocí AI se syntetickými hlasy, může obsahovat chyby; nenahrazuje výuku.
+
+Kapitoly:
+0:00 Úvod: jeden řádek a otázka, odkud vzít gradient
+7:25 Numerický gradient: sečna místo tečny
+14:54 Krok h, zaokrouhlení a cena numerického gradientu
+22:21 Spočítaný gradient a bobtnání výrazů
+30:12 Výpočetní graf a dopředný průchod
+37:49 Zpětný průchod a proč je autograd levný
+45:34 Autograd v PyTorchi a srovnání tří cest
+52:40 Dva kroky gradientního sestupu ručně
+60:51 Jeden sestup, tři gradienty a cena podle dimenze
+69:47 Registrace MRI: posun a rotace gradientem
+77:32 Registrace: lokální minimum a multistart
+85:11 Rekonstrukce CT: šestnáct tisíc neznámých
+93:32 CT: málo úhlů, šum a totální variace
+101:13 Shrnutí a kontrolní otázky</description>
+      <link>https://tomasvicar.github.io/OMM-public/podcasts/week-4.html</link>
+      <enclosure url="https://tomasvicar.github.io/OMM-public/podcasts/2026-10-13-omm-04-cviceni-student-cs.opus" length="19022573" type="audio/ogg"/>
+      <guid isPermaLink="false">MPC-OMM/2026-10-13-omm-04-cviceni-student-cs</guid>
+      <pubDate>Tue, 13 Oct 2026 12:01:00 +0200</pubDate>
+      <itunes:duration>1:48:41</itunes:duration>
+      <itunes:episode>4</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <podcast:chapters url="https://tomasvicar.github.io/OMM-public/podcasts/2026-10-13-omm-04-cviceni-student-cs.kapitoly.json" type="application/json+chapters"/>
+    </item>
+    <item>
+      <title>Týden 3 · Cvičení: Nelineární optimalizace a KKT</title>
+      <description>Cvičení 3. týdne předmětu MPC-OMM jako rozhovor Petra a Jany. Generováno pomocí AI se syntetickými hlasy, může obsahovat chyby; nenahrazuje výuku.
+
+Kapitoly:
+0:00 Úvod: od poplatku k podmínkám KKT
+7:46 Dva léky bez omezení: gradient a Hessián
+15:36 Limit jako nerovnost: tipni, dopočítej, ověř
+23:33 Co znamená cena limitu
+30:26 Dva léky v Pythonu a kontrola KKT
+38:03 Druhé omezení: obě aktivní
+45:38 Vakcíny: model z textu zadání
+52:51 Vakcíny: cena dodávky a vodní hladina
+61:02 Vakcíny: Hory, spravedlnost a typické chyby
+67:38 Červený praporek: oříznutý odhad složení krve
+74:27 Červený praporek: test gradientem bez solveru
+81:47 Ramanovo spektrum: tři věty, tři kusy modelu
+89:20 Ramanovo spektrum: body dotyku a volba váhy
+97:00 Shrnutí a kontrolní otázky</description>
+      <link>https://tomasvicar.github.io/OMM-public/podcasts/week-3.html</link>
+      <enclosure url="https://tomasvicar.github.io/OMM-public/podcasts/2026-10-05-omm-03-cviceni-student-cs.opus" length="18258999" type="audio/ogg"/>
+      <guid isPermaLink="false">MPC-OMM/2026-10-05-omm-03-cviceni-student-cs</guid>
+      <pubDate>Mon, 05 Oct 2026 12:01:00 +0200</pubDate>
+      <itunes:duration>1:44:16</itunes:duration>
+      <itunes:episode>3</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <podcast:chapters url="https://tomasvicar.github.io/OMM-public/podcasts/2026-10-05-omm-03-cviceni-student-cs.kapitoly.json" type="application/json+chapters"/>
+    </item>
+    <item>
+      <title>Týden 3 · Přednáška: Nelineární optimalizace a KKT</title>
+      <description>Přednáška 3. týdne předmětu MPC-OMM jako rozhovor Petra a Jany. Generováno pomocí AI se syntetickými hlasy, může obsahovat chyby; nenahrazuje výuku.
+
+Kapitoly:
+0:00 Cíle a návrat k lineární pekárně
+5:17 Kde linearita praská a zakřivené vrstevnice
+9:50 Kvadratické programování a mapa tříd úloh
+15:03 Pekárna jako kvadratická úloha
+20:46 Ridge a klasifikátor s největším odstupem
+26:23 Bez omezení: gradient, Hessián a nejmenší čtverce
+35:33 Omezení jako pokuta a zeď
+43:40 Jedna cena a lineární poplatek
+48:56 Rovnoběžné gradienty, čtyři pravidla a komplementarita
+56:42 KKT ručně na dávce, solver a Karush
+63:35 Každá cena dá mez, hra o cenu a recept na duál
+72:30 Duál lineární úlohy a pekárna jako zrcadlo
+81:14 Nelineární duál klasifikátoru
+87:10 Silná dualita a kde končí KKT
+93:27 Shrnutí a kontrolní otázky</description>
+      <link>https://tomasvicar.github.io/OMM-public/podcasts/week-3.html</link>
+      <enclosure url="https://tomasvicar.github.io/OMM-public/podcasts/2026-10-05-omm-03-prednaska-student-cs.opus" length="17684064" type="audio/ogg"/>
+      <guid isPermaLink="false">MPC-OMM/2026-10-05-omm-03-prednaska-student-cs</guid>
+      <pubDate>Mon, 05 Oct 2026 12:00:00 +0200</pubDate>
+      <itunes:duration>1:41:04</itunes:duration>
+      <itunes:episode>3</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <podcast:chapters url="https://tomasvicar.github.io/OMM-public/podcasts/2026-10-05-omm-03-prednaska-student-cs.kapitoly.json" type="application/json+chapters"/>
+    </item>
+    <item>
+      <title>Týden 2 · Cvičení: Lineární programování</title>
+      <description>Cvičení 2. týdne předmětu MPC-OMM jako rozhovor Petra a Jany. Generováno pomocí AI se syntetickými hlasy, může obsahovat chyby; nenahrazuje výuku.
+
+Kapitoly:
+0:00 Formulace infuzní směsi
+11:14 Geometrie a tři přípustné vrcholy
+29:36 Kontrola, která odhalí chybu
+39:46 Jeden gram navíc a stínová cena
+44:29 Dva zápisy v Pythonu
+59:19 Krátká ukázka větší matice
+63:56 Sály: od dat k rozhodnutí
+80:09 Červený praporek: chybějící požadavek
+94:03 Shrnutí a kontrolní otázky</description>
+      <link>https://tomasvicar.github.io/OMM-public/podcasts/week-2.html</link>
+      <enclosure url="https://tomasvicar.github.io/OMM-public/podcasts/2026-09-28-omm-02-cviceni-student-cs.opus" length="17029724" type="audio/ogg"/>
+      <guid isPermaLink="false">MPC-OMM/2026-09-28-omm-02-cviceni-student-cs</guid>
+      <pubDate>Mon, 28 Sep 2026 12:01:00 +0200</pubDate>
+      <itunes:duration>1:37:11</itunes:duration>
+      <itunes:episode>2</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <podcast:chapters url="https://tomasvicar.github.io/OMM-public/podcasts/2026-09-28-omm-02-cviceni-student-cs.kapitoly.json" type="application/json+chapters"/>
+    </item>
+    <item>
+      <title>Týden 2 · Přednáška: Lineární programování</title>
+      <description>Přednáška 2. týdne předmětu MPC-OMM jako rozhovor Petra a Jany. Generováno pomocí AI se syntetickými hlasy, může obsahovat chyby; nenahrazuje výuku.
+
+Kapitoly:
+0:00 Proč lineární programování
+18:22 Vektory, skalární součin a matice
+24:53 Násobení matice a kontrola rozměrů
+38:03 Od slov k modelu: pekárna a výživa
+47:35 Radioterapie, použití a chyby formulace
+57:44 Standardní tvar a pomocné proměnné
+75:07 Geometrie a možné výsledky
+85:28 Simplex a nástroje
+92:20 Stínové ceny a hranice jejich platnosti
+99:47 Shrnutí a kontrolní otázky</description>
+      <link>https://tomasvicar.github.io/OMM-public/podcasts/week-2.html</link>
+      <enclosure url="https://tomasvicar.github.io/OMM-public/podcasts/2026-09-28-omm-02-prednaska-student-cs.opus" length="18426145" type="audio/ogg"/>
+      <guid isPermaLink="false">MPC-OMM/2026-09-28-omm-02-prednaska-student-cs</guid>
+      <pubDate>Mon, 28 Sep 2026 12:00:00 +0200</pubDate>
+      <itunes:duration>1:44:56</itunes:duration>
+      <itunes:episode>2</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <podcast:chapters url="https://tomasvicar.github.io/OMM-public/podcasts/2026-09-28-omm-02-prednaska-student-cs.kapitoly.json" type="application/json+chapters"/>
+    </item>
+    <item>
+      <title>Týden 1 · Cvičení: Úvod do optimalizace</title>
+      <description>Cvičení 1. týdne předmětu MPC-OMM jako rozhovor Petra a Jany. Generováno pomocí AI se syntetickými hlasy, může obsahovat chyby; nenahrazuje výuku.
+
+Kapitoly:
+0:00 Co hledáme: mřížka a náhodné hledání
+5:19 Plavčík: nejkratší není nejrychlejší
+15:47 Dýchání: model, jednotky a přípustnost
+33:35 Brachistochrona a diskretizace
+43:36 Radioterapie: porovnávejme přípustné plány
+61:48 Raketa: dynamika, omezení a relaxace
+69:46 Topologie: mnoho proměnných a lokální výsledek
+79:53 Hematokrit: odvození, transformace a Python
+91:47 Vlastní experimenty, kontrola a shrnutí</description>
+      <link>https://tomasvicar.github.io/OMM-public/podcasts/week-1.html</link>
+      <enclosure url="https://tomasvicar.github.io/OMM-public/podcasts/2026-09-23-omm-01-cviceni-student-cs.opus" length="17251114" type="audio/ogg"/>
+      <guid isPermaLink="false">MPC-OMM/2026-09-23-omm-01-cviceni-student-cs</guid>
+      <pubDate>Wed, 23 Sep 2026 12:01:00 +0200</pubDate>
+      <itunes:duration>1:38:05</itunes:duration>
+      <itunes:episode>1</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <podcast:chapters url="https://tomasvicar.github.io/OMM-public/podcasts/2026-09-23-omm-01-cviceni-student-cs.kapitoly.json" type="application/json+chapters"/>
+    </item>
+    <item>
+      <title>Týden 1 · Přednáška: Úvod do optimalizace</title>
+      <description>Přednáška 1. týdne předmětu MPC-OMM jako rozhovor Petra a Jany. Generováno pomocí AI se syntetickými hlasy, může obsahovat chyby; nenahrazuje výuku.
+
+Kapitoly:
+0:00 Od pokusů k modelu: kohoutek
+11:03 Proměnné, cíl a omezení
+38:56 Auto: měření a sestavení modelu
+42:10 Řešení modelu a černá skříňka
+55:48 Existence, lokální a globální minimum, konvexita
+75:12 Třídy úloh a aktuální mapa předmětu
+80:38 Pekárna: od tabulky k solveru
+90:11 Matematické základy a kontrolní otázky
+102:32 Doplnění: váha λ a obecná norma Lₚ</description>
+      <link>https://tomasvicar.github.io/OMM-public/podcasts/week-1.html</link>
+      <enclosure url="https://tomasvicar.github.io/OMM-public/podcasts/2026-09-23-omm-01-prednaska-student-cs.opus" length="18614880" type="audio/ogg"/>
+      <guid isPermaLink="false">MPC-OMM/2026-09-23-omm-01-prednaska-student-cs</guid>
+      <pubDate>Wed, 23 Sep 2026 12:00:00 +0200</pubDate>
+      <itunes:duration>1:46:06</itunes:duration>
+      <itunes:episode>1</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <podcast:chapters url="https://tomasvicar.github.io/OMM-public/podcasts/2026-09-23-omm-01-prednaska-student-cs.kapitoly.json" type="application/json+chapters"/>
+    </item>
+  </channel>
+</rss>

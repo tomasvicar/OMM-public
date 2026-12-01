@@ -1,0 +1,41 @@
+{
+ "version": "1.2.0",
+ "chapters": [
+  {
+   "startTime": 0.0,
+   "title": "Od pokusů k modelu: kohoutek"
+  },
+  {
+   "startTime": 663.84,
+   "title": "Proměnné, cíl a omezení"
+  },
+  {
+   "startTime": 2336.69,
+   "title": "Auto: měření a sestavení modelu"
+  },
+  {
+   "startTime": 2530.48,
+   "title": "Řešení modelu a černá skříňka"
+  },
+  {
+   "startTime": 3348.88,
+   "title": "Existence, lokální a globální minimum, konvexita"
+  },
+  {
+   "startTime": 4512.46,
+   "title": "Třídy úloh a aktuální mapa předmětu"
+  },
+  {
+   "startTime": 4838.61,
+   "title": "Pekárna: od tabulky k solveru"
+  },
+  {
+   "startTime": 5411.98,
+   "title": "Matematické základy a kontrolní otázky"
+  },
+  {
+   "startTime": 6152.72,
+   "title": "Doplnění: váha λ a obecná norma Lₚ"
+  }
+ ]
+}

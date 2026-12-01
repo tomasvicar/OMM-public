@@ -1,0 +1,45 @@
+{
+ "version": "1.2.0",
+ "chapters": [
+  {
+   "startTime": 0.0,
+   "title": "Proč lineární programování"
+  },
+  {
+   "startTime": 1102.87,
+   "title": "Vektory, skalární součin a matice"
+  },
+  {
+   "startTime": 1493.4,
+   "title": "Násobení matice a kontrola rozměrů"
+  },
+  {
+   "startTime": 2283.34,
+   "title": "Od slov k modelu: pekárna a výživa"
+  },
+  {
+   "startTime": 2855.25,
+   "title": "Radioterapie, použití a chyby formulace"
+  },
+  {
+   "startTime": 3464.89,
+   "title": "Standardní tvar a pomocné proměnné"
+  },
+  {
+   "startTime": 4507.86,
+   "title": "Geometrie a možné výsledky"
+  },
+  {
+   "startTime": 5128.62,
+   "title": "Simplex a nástroje"
+  },
+  {
+   "startTime": 5540.39,
+   "title": "Stínové ceny a hranice jejich platnosti"
+  },
+  {
+   "startTime": 5987.64,
+   "title": "Shrnutí a kontrolní otázky"
+  }
+ ]
+}

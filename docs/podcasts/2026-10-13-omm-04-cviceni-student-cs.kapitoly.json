@@ -1,0 +1,61 @@
+{
+ "version": "1.2.0",
+ "chapters": [
+  {
+   "startTime": 0.0,
+   "title": "Úvod: jeden řádek a otázka, odkud vzít gradient"
+  },
+  {
+   "startTime": 445.7,
+   "title": "Numerický gradient: sečna místo tečny"
+  },
+  {
+   "startTime": 894.35,
+   "title": "Krok h, zaokrouhlení a cena numerického gradientu"
+  },
+  {
+   "startTime": 1341.35,
+   "title": "Spočítaný gradient a bobtnání výrazů"
+  },
+  {
+   "startTime": 1812.75,
+   "title": "Výpočetní graf a dopředný průchod"
+  },
+  {
+   "startTime": 2269.9,
+   "title": "Zpětný průchod a proč je autograd levný"
+  },
+  {
+   "startTime": 2734.14,
+   "title": "Autograd v PyTorchi a srovnání tří cest"
+  },
+  {
+   "startTime": 3160.55,
+   "title": "Dva kroky gradientního sestupu ručně"
+  },
+  {
+   "startTime": 3651.8,
+   "title": "Jeden sestup, tři gradienty a cena podle dimenze"
+  },
+  {
+   "startTime": 4187.28,
+   "title": "Registrace MRI: posun a rotace gradientem"
+  },
+  {
+   "startTime": 4652.62,
+   "title": "Registrace: lokální minimum a multistart"
+  },
+  {
+   "startTime": 5111.85,
+   "title": "Rekonstrukce CT: šestnáct tisíc neznámých"
+  },
+  {
+   "startTime": 5612.91,
+   "title": "CT: málo úhlů, šum a totální variace"
+  },
+  {
+   "startTime": 6073.14,
+   "title": "Shrnutí a kontrolní otázky"
+  }
+ ]
+}

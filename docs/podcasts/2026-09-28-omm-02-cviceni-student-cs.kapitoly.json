@@ -1,0 +1,41 @@
+{
+ "version": "1.2.0",
+ "chapters": [
+  {
+   "startTime": 0.0,
+   "title": "Formulace infuzní směsi"
+  },
+  {
+   "startTime": 674.89,
+   "title": "Geometrie a tři přípustné vrcholy"
+  },
+  {
+   "startTime": 1776.98,
+   "title": "Kontrola, která odhalí chybu"
+  },
+  {
+   "startTime": 2386.85,
+   "title": "Jeden gram navíc a stínová cena"
+  },
+  {
+   "startTime": 2669.03,
+   "title": "Dva zápisy v Pythonu"
+  },
+  {
+   "startTime": 3559.0,
+   "title": "Krátká ukázka větší matice"
+  },
+  {
+   "startTime": 3836.55,
+   "title": "Sály: od dat k rozhodnutí"
+  },
+  {
+   "startTime": 4809.73,
+   "title": "Červený praporek: chybějící požadavek"
+  },
+  {
+   "startTime": 5643.06,
+   "title": "Shrnutí a kontrolní otázky"
+  }
+ ]
+}
