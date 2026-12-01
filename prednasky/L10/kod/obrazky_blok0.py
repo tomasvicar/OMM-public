@@ -107,7 +107,7 @@ def svet_rychla() -> None:
     nej = int(np.argmax(hodnoty))
     osa.scatter([pokusy[nej]], [hodnoty[nej]], s=230, marker="*",
                 color=s.ORANZOVA, edgecolor="white", linewidth=1.1, zorder=6)
-    osa.text(0.03, 1.46, "stovky levných pokusů", ha="left", va="center",
+    osa.text(0.03, 1.46, "spousta levných pokusů", ha="left", va="center",
              fontsize=11, color=BARVA_RYCHLA, weight="bold")
     osa.text(0.98, -0.47, "nejlepší nalezený – bez záruky",
              ha="right", va="center", fontsize=11, color="#9a6200",
