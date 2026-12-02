@@ -261,13 +261,15 @@ def mrizka_vs_nahoda() -> None:
 # --- 4 · mřížka × náhoda × bayesovská optimalizace ---------------------------
 
 SEED_UKAZKA = 2000          # týž seed jako první běh v `pacient_simulator._behy`
-POCET_UKAZKA = ps.POCET_SROVNANI
+# Delší než rozpočet srovnání v simulátoru (30): až s víc kroky je vidět,
+# jak se EI po rozhlédnutí stáhne k vrcholu. Mřížka 8 × 6 má stejný počet.
+POCET_UKAZKA = 48
 BLIZKO = 38.0               # od jakého skóre počítáme bod za „v okolí vrcholu“
 
 
 def _ukazkove_behy():
     """Jeden běh každé strategie — týmiž seedy jako srovnání v simulátoru."""
-    dm = np.linspace(*s.MEZE[0], 7)[1:-1]
+    dm = np.linspace(*s.MEZE[0], 10)[1:-1]
     tm = np.linspace(*s.MEZE[1], 8)[1:-1]
     mrizka = np.array([(a, b) for a in dm for b in tm])[:POCET_UKAZKA]
 
@@ -306,14 +308,14 @@ def srovnani_strategii() -> None:
     """Animace: body přibývají třem strategiím naráz. Jeden běh každé strategie;
     křivky přes 40 běhů jsou až v obrázku `sila-metody.svg` (blok 4)."""
     mrizka, nahoda, bo = _ukazkove_behy()
-    behy = [("mřížka 5 × 6", mrizka, "#5d7581"),
+    behy = [("mřížka 8 × 6", mrizka, "#5d7581"),
             ("náhodné hledání", nahoda, s.ORANZOVA),
             ("bayesovská optimalizace", bo, s.MODRA)]
 
     # První snímek je statickou zálohou pro PDF, takže do něj patří výsledný stav.
     poradi = [POCET_UKAZKA] + list(range(1, POCET_UKAZKA + 1))
     snimky = [_snimek_srovnani(behy, n) for n in poradi]
-    doby = [2600] + [340] * (POCET_UKAZKA - 1) + [3600]
+    doby = [2600] + [240] * (POCET_UKAZKA - 1) + [3600]
     s.uloz_gif(snimky, doby, "srovnani-strategii", dpi=78)
 
     for jmeno, body, _barva in behy:
