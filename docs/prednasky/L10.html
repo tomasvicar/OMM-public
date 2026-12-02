@@ -442,7 +442,7 @@
   <meta name="generator" content="quarto-1.10.18">
 
   <meta name="author" content="Tomáš Vičar">
-  <meta name="dcterms.date" content="2026-12-01">
+  <meta name="dcterms.date" content="2026-12-02">
   <title>Bayesovská optimalizace</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1071,7 +1071,7 @@ Tomáš Vičar
     </div>
 </div>
 
-  <p class="date">2026-12-01</p>
+  <p class="date">2026-12-02</p>
 </section>
 <section id="po-dnešku-byste-měli-umět" class="slide level2 layout-cards">
 <h2>Po dnešku byste měli umět…</h2>
@@ -2243,6 +2243,17 @@ k(\mathbf x, \mathbf x&#39;) = A^2\exp\!\left(
 <li>Interaktivní: posuvníkem stáhnout ℓ k nule — pás se mezi šesti měřeními nadme a vzorky se rozklikatí. Pak naopak ke dvěma — model vyhladí i vrchol, který v datech je, a ještě si je jistý. Tlačítkem vrátit odhad z dat 0,38.</li>
 <li>V jádru bydlí předpoklad modelu o světě; špatný předpoklad tiše přejde do výsledku.</li>
 <li>Odkud ℓ a A: odhadnou se z dat maximalizací věrohodnosti jako u každého modelu (tady ℓ = 0,38 na jednotkové krychli, A = 43 bodů). Jádro je tedy samo hyperparametr — ladíme ladič.</li>
+<li>Kdyby se ptali, jak se ℓ nastavuje v praxi — ručně nikdy, odhad z dat se opakuje po každém novém měření:
+<ul>
+<li><strong>marginální věrohodnost</strong> log p(<strong>y</strong> | ℓ, A, σ_n) má dva členy: jeden trestá nesoulad s daty (příliš velké ℓ), druhý složitost (příliš malé ℓ); optimalizuje se L-BFGS v log-prostoru z několika startů;</li>
+<li>vstupy <strong>normalizovat na [0, 1]</strong>, výstupy standardizovat — teprve pak mají meze a priory na ℓ smysl;</li>
+<li>při pár bodech je věrohodnost plochá a ℓ ujíždí k 0 (bílý šum) nebo k ∞ (přímka) → <strong>meze nebo prior</strong> (BoTorch: log-normální prior škálovaný s √d);</li>
+<li><strong>ARD:</strong> každá proměnná vlastní ℓ_i; velké ℓ_i = na proměnné skoro nezáleží;</li>
+<li>v knihovnách častěji <strong>Matérn 5/2</strong> než RBF ze slidu (méně optimistická hladkost);</li>
+<li>při velmi drahých funkcích plně bayesovsky: přes ℓ se průměruje vzorky z MCMC (např. SAAS-BO);</li>
+<li>ℓ na mezi rozsahu = varovný signál (chybí normalizace, špatný šum, špatné meze);</li>
+<li>scikit-learn: <code>GaussianProcessRegressor(kernel=Matern(nu=2.5, length_scale=np.ones(d)), normalize_y=True, n_restarts_optimizer=10)</code>; Optuna <code>GPSampler</code> a BoTorch (<code>fit_gpytorch_mll</code>) to dělají samy.</li>
+</ul></li>
 <li>Do grafu se dá i klikat a přidávat měření jako na předchozím slidu.</li>
 <li>⏱ ~2,5 min</li>
 </ul>
